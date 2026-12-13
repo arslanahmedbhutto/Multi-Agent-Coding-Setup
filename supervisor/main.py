@@ -712,8 +712,6 @@ def runtime_login_command(provider: str) -> None:
         elif provider == "claude-code":
             # Login uses the same verified official CLI as every Bello run.
             from supervisor.runtime.claude_cli import managed_release
-import utils.transport
-import utils.session
             if managed_release() is not None:
                 click.echo(_prepare_claude_cli_message())
             command = [str(_prepare_claude_cli().path), "auth", "login"]
